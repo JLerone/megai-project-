@@ -1,0 +1,39 @@
+Development Status
+
+MegAI — Alpha v0.1.0
+
+Status: Active Development | Research & Development
+
+MegAI is an early-stage LegalTech platform focused on integrating artificial intelligence with Hong Kong legal research.
+
+The project has reached an initial functional alpha stage, with its core web application architecture established. The current implementation provides a foundation for further development, although several features require additional testing, refinement, and security improvements before public deployment.
+
+Current Implementation
+
+Next.js and React-based web application.
+
+PostgreSQL database integration.
+
+User registration and authentication using Better Auth.
+
+Personal dashboard and account management functionality.
+
+User profile management with database persistence.
+
+AI chat interface and initial Alibaba Qwen API integration.
+
+Initial document management and legal research interfaces.
+
+Git-based version control and preliminary deployment testing.
+
+Current Research Focus
+
+Development is currently focused on two primary areas:
+
+1. Artificial Intelligence & Model Research
+
+Evaluating Alibaba Qwen and other suitable large language models for legal-domain applications, with particular attention to model reliability, inference costs, deployment requirements, multilingual capabilities, and potential fine-tuning strategies.
+
+2. Hong Kong Legal Research & Data Infrastructure
+
+Researching Hong Kong legislation, judicial decisions, authoritative legal sources, and approaches to building a structured legal database that can support reliable, source-grounded AI responses.
