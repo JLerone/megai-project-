@@ -1,24 +1,24 @@
-
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
-export default function UploadButton() {
+export default function UploadButton({ onFilesSelected }) {
   const fileInputRef = useRef(null);
-  const [selectedFile, setSelectedFile] = useState(null);
 
   function handleFileChange(event) {
-    const file = event.target.files?.[0];
+    const files = Array.from(event.target.files || []);
 
-    if (file) {
-      setSelectedFile(file);
+    if (files.length > 0) {
+      onFilesSelected(files);
     }
+
+    // Allows selecting the same file again
+    event.target.value = "";
   }
 
   return (
     <div className="relative">
-      {/* Upload Files Button */}
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
@@ -32,7 +32,7 @@ export default function UploadButton() {
           hover:scale-105 hover:shadow-xl
         "
       >
-        {/* Blurred gradient outline */}
+        {/* Black blurred gradient */}
         <span
           className="
             pointer-events-none absolute -inset-1
@@ -47,7 +47,7 @@ export default function UploadButton() {
           "
         />
 
-        {/* Button surface */}
+        {/* Button image */}
         <span
           className="
             relative flex h-full w-full
@@ -65,34 +65,19 @@ export default function UploadButton() {
         </span>
       </button>
 
-      {/* Button label */}
       <p className="mt-3 text-center text-sm font-medium text-gray-700">
         Upload Files
       </p>
 
-      {/* Hidden file input */}
       <input
         ref={fileInputRef}
         type="file"
+        multiple
         accept=".pdf,.doc,.docx,.txt"
         onChange={handleFileChange}
         className="hidden"
+        aria-label="Select documents"
       />
-
-      {/* Selected file */}
-      {selectedFile && (
-        <div className="absolute left-0 top-40 z-30 w-64 rounded-xl border border-gray-200 bg-white p-4 shadow-lg">
-          <p className="mb-1 text-sm font-semibold text-gray-900">
-            Selected File
-          </p>
-          <p className="break-all text-sm text-gray-600">
-            {selectedFile.name}
-          </p>
-          <p className="mt-2 text-xs text-blue-600">
-            Ready for upload
-          </p>
-        </div>
-      )}
     </div>
   );
 }
