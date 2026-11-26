@@ -3,12 +3,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import AuthModal from "./AuthModal";
 import { authClient } from "../lib/auth-client";
 
 export default function Header() {
   const [showAuth, setShowAuth] = useState(false);
-
   const { data: session, isPending } = authClient.useSession();
 
   async function handleLogout() {
@@ -16,90 +16,97 @@ export default function Header() {
 
     if (error) {
       alert(error.message || "Could not sign out.");
+      return;
     }
+
+    window.location.href = "/";
   }
 
   return (
     <>
-      <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+      <header className="sticky top-0 z-50 border-b border-blue-900 bg-[#102C52] shadow-lg">
+        <div className="container mx-auto flex min-h-20 items-center justify-between gap-5 px-4 py-4">
 
-          {/* Логотип */}
-          <Link href="/" className="flex items-center gap-2">
-            <img
-              src="/logo.jpg"
+          {/* MegAI logo + Hong Kong image */}
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-3"
+            aria-label="MegAI Home"
+          >
+            <Image
+              src="/logo.png"
               alt="MegAI Logo"
               width={100}
-              height={25}
+              height={35}
               className="object-contain"
+              priority
             />
           </Link>
 
-          {/* Навигация */}
-          <nav className="hidden md:flex gap-6">
+          {/* Navigation */}
+          <nav className="hidden items-center gap-6 md:flex">
             <Link
               href="/"
-              className="text-gray-600 hover:text-blue-600 font-medium transition-colors"
+              className="font-medium text-white transition-colors hover:text-blue-200"
             >
               Home
             </Link>
 
             <Link
               href="/about"
-              className="text-gray-600 hover:text-blue-600 font-medium transition-colors"
+              className="font-medium text-white transition-colors hover:text-blue-200"
             >
-              Prices
+              Research
             </Link>
 
             <Link
               href="/"
-              className="text-gray-600 hover:text-blue-600 font-medium transition-colors"
+              className="font-medium text-white transition-colors hover:text-blue-200"
             >
-              Devlog
+              Upload Files
             </Link>
 
             <Link
               href="/services"
-              className="text-gray-600 hover:text-blue-600 font-medium transition-colors"
+              className="font-medium text-white transition-colors hover:text-blue-200"
             >
               About us
             </Link>
           </nav>
 
-          {/* Авторизация */}
-          <div className="flex items-center gap-4">
-            {!isPending && session?.user ? (
+          {/* Authentication */}
+          <div className="flex shrink-0 items-center gap-3">
+            {session?.user ? (
               <>
-            <Link
-             href="/dashboard"
-            className="hidden sm:inline cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-600"
->
-            {session.user.name}
-            </Link>
+                <Link
+                  href="/dashboard"
+                  className="rounded-lg px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:text-blue-200"
+                >
+                  {session.user.name}
+                </Link>
 
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="bg-gray-800 text-white px-5 py-2 rounded-lg hover:bg-gray-900 transition-colors font-medium"
+                  className="rounded-lg border border-white/30 px-5 py-2 font-medium text-white transition hover:bg-white hover:text-[#102C52]"
                 >
                   Logout
                 </button>
               </>
             ) : (
-          <button
-            type="button"
-            onClick={() => setShowAuth(true)}
-            className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
-          >
-            Login
-          </button>
+              <button
+                type="button"
+                onClick={() => setShowAuth(true)}
+                className="rounded-lg bg-white px-5 py-2 font-semibold text-[#102C52] shadow-sm transition hover:bg-blue-100"
+              >
+                {isPending ? "Login" : "Login"}
+              </button>
             )}
           </div>
-
         </div>
       </header>
 
-      {/* Окно входа и регистрации */}
+      {/* Sign In / Sign Up modal */}
       {showAuth && (
         <AuthModal onClose={() => setShowAuth(false)} />
       )}
